@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Ask portal placeholder">
+  <rect width="640" height="400" fill="#0d1319" />
+  <rect x="1" y="1" width="638" height="398" fill="none" stroke="#1c2430" stroke-width="2" stroke-dasharray="8 6" />
+  <rect x="230" y="126" width="180" height="70" rx="10" fill="none" stroke="#7aa2f7" stroke-width="3" />
+  <path d="M255 196 L255 168 M285 196 L285 150 M315 196 L315 178" stroke="#7aa2f7" stroke-width="4" stroke-linecap="round" />
+  <text x="320" y="240" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#e6edf3" font-weight="700">Ask portal</text>
+  <text x="320" y="268" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#9aa5b1">Screenshot placeholder — TODO: replace with screen-ask.png</text>
+</svg>

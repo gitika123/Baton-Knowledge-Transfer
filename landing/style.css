@@ -1,0 +1,325 @@
+/* Baton landing page — dark theme consistent with src/app/globals.css.
+   Zero framework/CDN dependencies: system font stack only, plain CSS. */
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a0e14;
+  --fg: #e6edf3;
+  --muted: #9aa5b1;
+  --accent: #14e5c5;
+  --accent-soft: rgba(20, 229, 197, 0.12);
+  --card-bg: #10151d;
+  --card-border: #1c2430;
+  --max-width: 1120px;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+body {
+  background-image: radial-gradient(1200px 600px at 70% -10%, rgba(20, 229, 197, 0.08), transparent),
+    radial-gradient(900px 500px at 10% 110%, rgba(20, 229, 197, 0.05), transparent);
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+a {
+  color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0 0 12px;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--card-border);
+  position: sticky;
+  top: 0;
+  background-color: rgba(10, 14, 20, 0.9);
+  backdrop-filter: blur(6px);
+  z-index: 10;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.wordmark {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: var(--fg);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.nav a:hover {
+  color: var(--fg);
+}
+
+/* Hero */
+.hero {
+  padding: 96px 0 64px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  margin: 0 0 16px;
+}
+
+.hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  max-width: 820px;
+}
+
+.lede {
+  color: var(--muted);
+  max-width: 720px;
+  font-size: 1.05rem;
+}
+
+.cta-row {
+  margin-top: 32px;
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: #05201b;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn-ghost {
+  border-color: var(--card-border);
+  color: var(--fg);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Sections */
+section {
+  padding: 56px 0;
+  border-top: 1px solid var(--card-border);
+}
+
+.section-sub {
+  color: var(--muted);
+  margin-top: -4px;
+  margin-bottom: 32px;
+}
+
+/* Screens */
+.screens-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.screen-card {
+  margin: 0;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.screen-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  background-color: #0d1319;
+}
+
+.screen-card figcaption {
+  padding: 12px 16px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Agents */
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.agent-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 18px 20px;
+}
+
+.agent-card h3 {
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.agent-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.agent-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot, var(--accent));
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.agent-bonus {
+  border-style: dashed;
+}
+
+.badge {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: 4px;
+}
+
+/* Sponsor flow */
+.flow-diagram {
+  width: 100%;
+  height: auto;
+  margin: 24px 0 32px;
+}
+
+.flow-box {
+  fill: var(--card-bg);
+  stroke: var(--card-border);
+  stroke-width: 1.5;
+}
+
+.flow-rocketride {
+  stroke: #f7b955;
+}
+
+.flow-butterbase {
+  stroke: var(--accent);
+}
+
+.flow-neo4j {
+  stroke: #7aa2f7;
+}
+
+.flow-arrow {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.flow-label {
+  fill: var(--fg);
+  font-size: 18px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.flow-sublabel {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: inherit;
+}
+
+.stack-list {
+  color: var(--muted);
+  padding-left: 20px;
+  max-width: 720px;
+}
+
+.stack-list li {
+  margin-bottom: 8px;
+}
+
+.stack-list strong {
+  color: var(--fg);
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--card-border);
+  padding: 32px 0 48px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Mobile */
+@media (max-width: 860px) {
+  .screens-grid,
+  .agents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 64px 0 48px;
+  }
+
+  .flow-diagram {
+    /* Keep the SVG's own responsive viewBox scaling; just shrink text sizes */
+    font-size: 90%;
+  }
+}

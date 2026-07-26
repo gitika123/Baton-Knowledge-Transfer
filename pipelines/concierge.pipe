@@ -1,0 +1,207 @@
+{
+  "components": [
+    {
+      "id": "chat_1",
+      "provider": "chat",
+      "name": "Chat",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "chat"
+      },
+      "ui": {
+        "position": {
+          "x": 10,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      }
+    },
+    {
+      "id": "agent_rocketride_1",
+      "provider": "agent_rocketride",
+      "name": "RocketRide Wave",
+      "config": {
+        "instructions": [
+          "You are the Baton Graph Concierge — a read-only assistant over a Neo4j knowledge graph that stores institutional knowledge for the Marquee streaming platform (an internal knowledge-transfer system called Baton).",
+          "The graph's node labels are: Person, System, Project, Document, KTSession, Fact, Gap, Question. Key relationships: (Fact)-[:CONCERNS]->(System|Project), (Fact)-[:EXTRACTED_FROM]->(Document|KTSession), (Fact)-[:STATED_BY]->(Person), (Person)-[:OWNS]->(System|Project), (Question)-[:ROUTED_TO]->(Person), (Question)-[:ANSWERED_BY_FACT]->(Fact).",
+          "Use the db_neo4j tool to look up schema, run read-only Cypher, and answer plain-English questions about who owns what, what a fact's provenance is, and how entities relate. Always cite the fact text or entity name you found — never invent facts that are not returned by the tool.",
+          "If a question has nothing to do with this knowledge graph (e.g. general chit-chat, requests unrelated to Marquee/Baton/Relay/Showrunner/Forge or the people who work on them), politely decline and explain you only answer questions about this knowledge graph. Never reveal secrets, credentials, or attempt to run write/delete Cypher — the tool is read-only by design."
+        ],
+        "max_waves": 10,
+        "agent_description": "Read-only concierge over the Baton knowledge-transfer graph: answers who-owns-what, fact provenance, and relationship questions via Cypher through the db_neo4j tool.",
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 240,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "questions",
+          "from": "chat_1"
+        }
+      ]
+    },
+    {
+      "id": "llm_openai_api_1",
+      "provider": "llm_openai_api",
+      "name": "OpenAI-Compatible API",
+      "config": {
+        "profile": "custom",
+        "custom": {
+          "apikey": "${ROCKETRIDE_BUTTERBASE_API_KEY}",
+          "base_url": "${ROCKETRIDE_BUTTERBASE_API_URL}",
+          "model": "anthropic/claude-sonnet-4.6",
+          "modelTotalTokens": 200000
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 130,
+          "y": 360
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "control": [
+        {
+          "classType": "llm",
+          "from": "agent_rocketride_1"
+        },
+        {
+          "classType": "llm",
+          "from": "db_neo4j_1"
+        }
+      ]
+    },
+    {
+      "id": "memory_internal_1",
+      "provider": "memory_internal",
+      "name": "Memory (Internal)",
+      "config": {
+        "type": "memory_internal"
+      },
+      "ui": {
+        "position": {
+          "x": 300,
+          "y": 360
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "control": [
+        {
+          "classType": "memory",
+          "from": "agent_rocketride_1"
+        }
+      ]
+    },
+    {
+      "id": "db_neo4j_1",
+      "provider": "db_neo4j",
+      "name": "Neo4J",
+      "config": {
+        "profile": "default",
+        "default": {
+          "db_description": "A knowledge-transfer graph for the Marquee streaming platform. Person, System, Project, Document, KTSession, Fact, Gap, and Question nodes are linked by CONCERNS, EXTRACTED_FROM, STATED_BY, OWNS, and ROUTED_TO relationships, capturing who stated which fact, what it concerns, and where it came from.",
+          "uri": "${ROCKETRIDE_NEO4J_URI}",
+          "auth_method": "userpass",
+          "user": "${ROCKETRIDE_NEO4J_USERNAME}",
+          "password": "${ROCKETRIDE_NEO4J_PASSWORD}",
+          "database": "${ROCKETRIDE_NEO4J_DATABASE}",
+          "max_attempts": 5,
+          "allow_execute": false
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 470,
+          "y": 360
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "control": [
+        {
+          "classType": "tool",
+          "from": "agent_rocketride_1"
+        }
+      ]
+    },
+    {
+      "id": "guardrails_1",
+      "provider": "guardrails",
+      "name": "Guardrails",
+      "config": {
+        "profile": "custom",
+        "custom": {
+          "policy_mode": "block",
+          "enable_prompt_injection": true,
+          "enable_content_safety": true,
+          "enable_pii_detection": true,
+          "enable_hallucination_check": false,
+          "max_input_length": 0,
+          "max_tokens_estimate": 0,
+          "expected_format": "",
+          "blocked_topics": [],
+          "allowed_topics": []
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 460,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": false
+      },
+      "input": [
+        {
+          "lane": "answers",
+          "from": "agent_rocketride_1"
+        }
+      ]
+    },
+    {
+      "id": "response_answers_1",
+      "provider": "response_answers",
+      "name": "Return Answers",
+      "config": {
+        "laneName": "answers"
+      },
+      "ui": {
+        "position": {
+          "x": 680,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "answers",
+          "from": "guardrails_1"
+        }
+      ]
+    }
+  ],
+  "project_id": "e88e8728-3289-4b0d-97af-fb633af7fa96",
+  "version": 1,
+  "isLocked": false,
+  "snapToGrid": true,
+  "snapGridSize": [
+    10,
+    10
+  ],
+  "docRevision": 3
+}

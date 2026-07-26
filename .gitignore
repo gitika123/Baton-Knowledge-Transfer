@@ -1,0 +1,22 @@
+# secrets — never commit
+.env
+.env.*
+!.env.example
+
+# build/runtime
+node_modules/
+.next/
+artifacts/
+.data/
+*.log
+/test-results/
+/playwright-report/
+/blob-report/
+*.tsbuildinfo
+next-env.d.ts
+.cache/
+.rocketride/
+test-results/
+
+# local private context (never commit)
+.local/

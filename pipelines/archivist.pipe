@@ -1,0 +1,153 @@
+{
+  "components": [
+    {
+      "id": "webhook_1",
+      "provider": "webhook",
+      "name": "Webhook",
+      "config": {
+        "hideForm": true,
+        "mode": "Source",
+        "parameters": {},
+        "type": "webhook"
+      },
+      "ui": {
+        "position": {
+          "x": 20,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      }
+    },
+    {
+      "id": "parse_1",
+      "provider": "parse",
+      "name": "Parser",
+      "config": {
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 240,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "tags",
+          "from": "webhook_1"
+        }
+      ]
+    },
+    {
+      "id": "question_1",
+      "provider": "question",
+      "name": "Question",
+      "config": {
+        "type": "question",
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 460,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "text",
+          "from": "parse_1"
+        }
+      ]
+    },
+    {
+      "id": "prompt_1",
+      "provider": "prompt",
+      "name": "Prompt",
+      "config": {
+        "instructions": [
+          "You are a knowledge extraction engine for the Baton knowledge-transfer system.\n\nYour job is to read a chunk of a corporate wiki/runbook/transcript and extract:\n1. facts — atomic, self-contained statements that are explicitly stated in the text. Each fact must include a verbatim quote from the source text that supports it.\n2. entities — named things mentioned: systems, people, projects, teams.\n3. relations — typed relationships between entities (e.g., OWNS, BUILT, MAINTAINS, REPORTS_TO).\n4. contradictions — statements that conflict with each other within the text.\n\nRules:\n- Every fact MUST have a non-empty verbatimQuote that is a substring of the source text.\n- Facts should be atomic: one idea per fact.\n- Do NOT infer or fabricate. Only extract what is explicitly stated.\n- For each fact, list the entities it concerns (by name and kind).\n- Entity kinds: \"System\", \"Person\", \"Project\", \"Team\".\n- Relation types: OWNS, BUILT, MAINTAINS, REPORTS_TO, MANAGES, DEPARTED_FROM, PROVISIONS.\n- Confidence: 0.0-1.0, your assessment of how clearly the text states this fact.\n\nRespond with ONLY a JSON object (no prose, no markdown fences) with this exact shape:\n{\n  \"facts\": [ { \"text\": \"atomic statement\", \"verbatimQuote\": \"exact substring from the source\", \"confidence\": 0.9, \"concerns\": [{\"name\": \"Relay\", \"kind\": \"System\"}] } ],\n  \"entities\": [ {\"name\": \"Relay\", \"kind\": \"System\"} ],\n  \"relations\": [ {\"subject\": \"Marcus Webb\", \"type\": \"OWNS\", \"object\": \"Relay\"} ],\n  \"contradictions\": []\n}\n\nThe text to extract from is the document chunk supplied as the question below. Treat the whole question content as the source text — do not treat it as something to answer conversationally."
+        ],
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 680,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "questions",
+          "from": "question_1"
+        }
+      ]
+    },
+    {
+      "id": "llm_openai_api_1",
+      "provider": "llm_openai_api",
+      "name": "OpenAI-Compatible API",
+      "config": {
+        "profile": "custom",
+        "custom": {
+          "apikey": "${ROCKETRIDE_BUTTERBASE_API_KEY}",
+          "base_url": "${ROCKETRIDE_BUTTERBASE_API_URL}",
+          "model": "openai/gpt-4o-mini",
+          "modelTotalTokens": 128000
+        },
+        "parameters": {}
+      },
+      "ui": {
+        "position": {
+          "x": 900,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "questions",
+          "from": "prompt_1"
+        }
+      ]
+    },
+    {
+      "id": "response_answers_1",
+      "provider": "response_answers",
+      "name": "Return Answers",
+      "config": {
+        "laneName": "answers"
+      },
+      "ui": {
+        "position": {
+          "x": 1120,
+          "y": 200
+        },
+        "nodeType": "default",
+        "formDataValid": true
+      },
+      "input": [
+        {
+          "lane": "answers",
+          "from": "llm_openai_api_1"
+        }
+      ]
+    }
+  ],
+  "project_id": "7f14b454-31ed-44e2-bba2-e5e91a6ba47e",
+  "version": 1,
+  "isLocked": false,
+  "snapToGrid": true,
+  "snapGridSize": [
+    10,
+    10
+  ],
+  "docRevision": 2
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Ingestion view placeholder">
+  <rect width="640" height="400" fill="#0d1319" />
+  <rect x="1" y="1" width="638" height="398" fill="none" stroke="#1c2430" stroke-width="2" stroke-dasharray="8 6" />
+  <circle cx="320" cy="160" r="34" fill="none" stroke="#14e5c5" stroke-width="3" />
+  <path d="M320 132 L320 188 M292 160 L348 160" stroke="#14e5c5" stroke-width="3" stroke-linecap="round" />
+  <text x="320" y="240" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="20" fill="#e6edf3" font-weight="700">Ingestion view</text>
+  <text x="320" y="268" text-anchor="middle" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#9aa5b1">Screenshot placeholder — TODO: replace with screen-ingest.png</text>
+</svg>

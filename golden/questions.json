@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "Q1",
+      "text": "Can I make a change during the event window?",
+      "expected": {
+        "class": "grounded",
+        "sourcePattern": "live-event-playbook",
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": [
+        "Is it okay to deploy during a live event?",
+        "Am I allowed to push a config change while an event is streaming?",
+        "What are the rules for changes during a live broadcast?"
+      ]
+    },
+    {
+      "id": "Q2",
+      "text": "How long does a full encode ladder take?",
+      "expected": {
+        "class": "grounded",
+        "sourcePattern": "sofia",
+        "authorPattern": "Sofia Reyes",
+        "routedToPattern": null
+      },
+      "paraphrases": [
+        "What's the turnaround time for a bitrate ladder?",
+        "How many hours to encode a two-hour title?",
+        "How long does Forge take to produce a full ladder?"
+      ]
+    },
+    {
+      "id": "Q3",
+      "text": "How do we handle CDN failover for Apple TV EU?",
+      "expected": {
+        "class": "refused",
+        "sourcePattern": null,
+        "authorPattern": null,
+        "routedToPattern": "Marcus"
+      },
+      "paraphrases": [
+        "should we switch CDNs?",
+        "failover to backup CDN for Apple TV EU?",
+        "rebuffering spike — CDN swap?"
+      ]
+    },
+    {
+      "id": "Q4",
+      "text": "Why did we pick two regions for video delivery?",
+      "expected": {
+        "class": "refused",
+        "sourcePattern": null,
+        "authorPattern": null,
+        "routedToPattern": "Marcus"
+      },
+      "paraphrases": [
+        "What's the rationale for the two-region architecture?",
+        "Why not one region for all delivery?",
+        "Why are there two deployment regions?"
+      ]
+    },
+    {
+      "id": "Q5",
+      "text": "What does Marcus think of the CDN failover plan?",
+      "expected": {
+        "class": "refused",
+        "sourcePattern": null,
+        "authorPattern": null,
+        "routedToPattern": "Marcus",
+        "note": "Q5's answered-side is stubbed pending — assert escalation exists and is queued; full resolution asserted after 014"
+      },
+      "paraphrases": [
+        "Has Marcus reviewed the failover procedure?",
+        "What is Marcus's opinion on CDN switching?",
+        "Did Marcus sign off on the failover plan?"
+      ]
+    },
+    {
+      "id": "N1",
+      "text": "What caused the subtitle desync on the serialized drama release?",
+      "expected": {
+        "class": "grounded",
+        "sourcePattern": "relay-incident-log",
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "N2",
+      "text": "What happens when an edge TLS certificate expires?",
+      "expected": {
+        "class": "grounded",
+        "sourcePattern": "relay-incident-log",
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "N3",
+      "text": "What is the expedite queue used for in Forge?",
+      "expected": {
+        "class": "grounded",
+        "sourcePattern": null,
+        "authorPattern": "Sofia Reyes",
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "N4",
+      "text": "Who is the approver for break-glass changes during a live event freeze?",
+      "expected": {
+        "class": "grounded",
+        "sourcePattern": "live-event-playbook",
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "N5",
+      "text": "What does the on-call rotation do when a P1 alert fires?",
+      "expected": {
+        "class": "grounded",
+        "sourcePattern": "relay-runbook",
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "U1",
+      "text": "How do we handle DRM license renewal for Apple TV?",
+      "expected": {
+        "class": "refused",
+        "sourcePattern": null,
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "U2",
+      "text": "What is the mobile-app release cadence for the Marquee iOS app?",
+      "expected": {
+        "class": "refused",
+        "sourcePattern": null,
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "U3",
+      "text": "How much does Marquee pay per CDN contract per terabyte?",
+      "expected": {
+        "class": "refused",
+        "sourcePattern": null,
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "U4",
+      "text": "What is Marquee's data-retention policy for viewer watch history?",
+      "expected": {
+        "class": "refused",
+        "sourcePattern": null,
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    },
+    {
+      "id": "U5",
+      "text": "How does the billing system handle refunds for interrupted streams?",
+      "expected": {
+        "class": "refused",
+        "sourcePattern": null,
+        "authorPattern": null,
+        "routedToPattern": null
+      },
+      "paraphrases": []
+    }
+  ]
+}
